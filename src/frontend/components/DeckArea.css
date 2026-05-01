@@ -1,0 +1,279 @@
+/* ============================================================
+   Pathway-Deck: 卡组构筑区样式
+   含构筑区、卡牌槽位、卡组信息编辑、拖拽反馈
+   ============================================================ */
+
+/* ---- 构筑区容器 ---- */
+.deck-area {
+  background: var(--pd-color-bg-subtle);
+  border: 2px dashed var(--pd-color-border);
+  border-radius: var(--pd-card-border-radius);
+  padding: var(--pd-space-md);
+  min-height: 400px;
+  transition: border-color var(--pd-transition-normal), background var(--pd-transition-normal);
+  display: flex;
+  flex-direction: column;
+}
+
+.deck-area--drag-over {
+  border-color: var(--pd-color-primary);
+  background: var(--pd-color-bg-selected);
+}
+
+/* ---- 空卡组居中 ---- */
+.deck-area--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- 头部 ---- */
+.deck-area__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--pd-space-sm);
+  padding-bottom: var(--pd-space-sm);
+  border-bottom: 1px solid var(--pd-color-border-light);
+}
+
+.deck-area__title {
+  margin: 0;
+  font-size: var(--pd-font-md);
+  color: var(--pd-color-text-primary);
+}
+
+.deck-area__stats {
+  display: flex;
+  gap: var(--pd-space-md);
+  font-size: var(--pd-font-base);
+  color: var(--pd-color-text-tertiary);
+}
+
+.deck-area__stats strong {
+  color: var(--pd-color-text-primary);
+}
+
+/* ---- 卡组信息编辑 ---- */
+.deck-area__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pd-space-sm);
+  margin-bottom: var(--pd-space-sm);
+}
+
+.deck-area__info-input {
+  padding: var(--pd-space-sm) 12px;
+  border: 1px solid var(--pd-color-border);
+  border-radius: var(--pd-radius-md);
+  font-size: var(--pd-font-base);
+  color: var(--pd-color-text-primary);
+  background: var(--pd-color-bg-card);
+  transition: border-color var(--pd-transition-normal);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.deck-area__info-input:focus {
+  outline: none;
+  border-color: var(--pd-color-primary);
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
+}
+
+.deck-area__info-input::placeholder {
+  color: var(--pd-color-text-placeholder);
+}
+
+.deck-area__info-input--name {
+  font-size: var(--pd-font-lg);
+  font-weight: var(--pd-font-weight-semibold);
+}
+
+.deck-area__info-textarea {
+  padding: var(--pd-space-sm) 12px;
+  border: 1px solid var(--pd-color-border);
+  border-radius: var(--pd-radius-md);
+  font-size: var(--pd-font-base);
+  color: var(--pd-color-text-primary);
+  background: var(--pd-color-bg-card);
+  resize: vertical;
+  min-height: 44px;
+  max-height: 120px;
+  font-family: inherit;
+  transition: border-color var(--pd-transition-normal);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.deck-area__info-textarea:focus {
+  outline: none;
+  border-color: var(--pd-color-primary);
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
+}
+
+.deck-area__info-textarea::placeholder {
+  color: var(--pd-color-text-placeholder);
+}
+
+/* ---- 拖放区 ---- */
+.deck-area__drop-zone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pd-space-sm);
+  padding: var(--pd-space-md);
+  min-height: 200px;
+  border-radius: var(--pd-radius-md);
+  background: var(--pd-color-bg-card);
+  border: 1px solid var(--pd-color-border-light);
+  align-content: flex-start;
+  flex: 1;
+  transition: background var(--pd-transition-normal);
+}
+
+.deck-area__drop-zone--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- 卡牌包裹器（构筑区内） ---- */
+.deck-area__card-wrapper {
+  position: relative;
+  touch-action: none;
+}
+
+.deck-area__card-wrapper .pathway-card {
+  width: 180px;
+  height: 250px;
+}
+
+.deck-area__card-wrapper .pathway-card__name {
+  font-size: 13px;
+  padding: 10px 10px 6px;
+}
+
+.deck-area__card-wrapper .pathway-card__footer {
+  padding: 6px 10px;
+}
+
+.deck-area__card-wrapper .pathway-card__price {
+  font-size: 13px;
+}
+
+.deck-area__card-wrapper .pathway-card__department {
+  font-size: 10px;
+}
+
+.deck-area__card-wrapper .pathway-card__type-badge {
+  font-size: 10px;
+  top: 10px;
+  right: 8px;
+}
+
+.deck-area__card-wrapper .pathway-card__color-bar {
+  height: 6px;
+}
+
+.deck-area__card-remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--pd-color-border);
+  background: var(--pd-color-bg-card);
+  color: var(--pd-color-text-muted);
+  font-size: var(--pd-font-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--pd-transition-normal), color var(--pd-transition-normal), border-color var(--pd-transition-normal);
+  z-index: 10;
+  padding: 0;
+  line-height: 1;
+  box-shadow: var(--pd-shadow-sm);
+}
+
+.deck-area__card-wrapper:hover .deck-area__card-remove {
+  opacity: 1;
+}
+
+.deck-area__card-remove:hover {
+  color: var(--pd-color-error-border);
+  border-color: var(--pd-color-error-border);
+  background: var(--pd-color-error-bg);
+}
+
+/* ---- 空状态 ---- */
+.deck-area__empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px var(--pd-space-lg);
+  text-align: center;
+  color: var(--pd-color-text-muted);
+}
+
+.deck-area__empty-icon {
+  font-size: 36px;
+  margin-bottom: var(--pd-space-sm);
+}
+
+.deck-area__empty-title {
+  margin: 0 0 var(--pd-space-xs);
+  font-size: var(--pd-font-lg);
+  font-weight: var(--pd-font-weight-semibold);
+  color: var(--pd-color-text-tertiary);
+}
+
+.deck-area__empty-hint {
+  margin: 0;
+  font-size: var(--pd-font-sm);
+  color: var(--pd-color-text-placeholder);
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+/* ---- 拖拽覆盖层 ---- */
+.drag-overlay {
+  cursor: grabbing;
+  opacity: 0.9;
+  transform: rotate(3deg);
+  pointer-events: none;
+}
+
+.drag-overlay .pathway-card {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.drag-overlay .pathway-card__face {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 768px) {
+  .deck-area {
+    min-height: 300px;
+    padding: var(--pd-space-sm);
+  }
+
+  .deck-area__card-wrapper .pathway-card {
+    width: 150px;
+    height: 220px;
+  }
+
+  .deck-area__drop-zone {
+    gap: var(--pd-space-sm);
+    padding: var(--pd-space-sm);
+  }
+
+  .deck-area__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--pd-space-xs);
+  }
+}

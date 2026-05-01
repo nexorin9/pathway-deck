@@ -1,0 +1,670 @@
+/* ============================================================
+   Pathway-Deck: 合规检查报告样式
+   全屏弹窗视图 + 打印样式（@media print）
+   ============================================================ */
+
+/* ---- 遮罩层 ---- */
+.compliance-report-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 32px 16px;
+}
+
+/* ---- 报告容器 ---- */
+.compliance-report {
+  background: #fff;
+  border-radius: 12px;
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 64px);
+}
+
+/* ---- 操作栏（屏幕上显示，打印隐藏） ---- */
+.compliance-report__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e0e0e0;
+  background: #fafafa;
+  border-radius: 12px 12px 0 0;
+  flex-shrink: 0;
+}
+
+.compliance-report__actions-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+}
+
+.compliance-report__actions-right {
+  display: flex;
+  gap: 8px;
+}
+
+.compliance-report__print-btn,
+.compliance-report__close-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #555;
+  transition: all 0.2s ease;
+}
+
+.compliance-report__print-btn {
+  background: #1e88e5;
+  color: #fff;
+  border-color: #1e88e5;
+}
+
+.compliance-report__print-btn:hover {
+  background: #1565c0;
+  border-color: #1565c0;
+}
+
+.compliance-report__close-btn:hover {
+  background: #f5f5f5;
+  color: #333;
+}
+
+/* ---- 报告正文（可滚动） ---- */
+.compliance-report__body {
+  padding: 32px 40px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ---- 报告标题 ---- */
+.compliance-report__header {
+  text-align: center;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #1e88e5;
+}
+
+.compliance-report__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #222;
+  margin: 0 0 8px;
+}
+
+.compliance-report__meta {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.compliance-report__meta-item {
+  font-size: 13px;
+  color: #888;
+}
+
+.compliance-report__hyp-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 12px;
+  border-radius: 10px;
+  background: #fff8e1;
+  color: #e65100;
+  border: 1px solid #ffe082;
+}
+
+/* ---- 区块 ---- */
+.compliance-report__section {
+  margin-bottom: 28px;
+}
+
+.compliance-report__section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #eee;
+}
+
+.compliance-report__none-hint {
+  font-weight: 400;
+  color: #999;
+  font-size: 13px;
+  margin-left: 8px;
+}
+
+/* ---- 概览表格 ---- */
+.compliance-report__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.compliance-report__table tr {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.compliance-report__table tr:last-child {
+  border-bottom: none;
+}
+
+.compliance-report__table-label {
+  width: 140px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+  vertical-align: top;
+}
+
+.compliance-report__table-value {
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #333;
+}
+
+.compliance-report__total-row .compliance-report__table-value strong {
+  font-size: 16px;
+  color: #e53935;
+}
+
+.compliance-report__price-note {
+  font-size: 12px;
+  color: #999;
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+/* ---- 合规状态标签 ---- */
+.report-status {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 2px 12px;
+  border-radius: 12px;
+}
+
+.report-status--pass {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.report-status--fail {
+  background: #fff5f5;
+  color: #c62828;
+}
+
+/* ---- 违规详情 ---- */
+.compliance-report__violation-group {
+  margin-bottom: 20px;
+}
+
+.compliance-report__violation-group-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.report-severity--error {
+  background: #fff5f5;
+  color: #c62828;
+}
+
+.report-severity--warning {
+  background: #fff8e1;
+  color: #e65100;
+}
+
+.report-severity--info {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+/* ---- 违规表格 ---- */
+.compliance-report__violation-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.compliance-report__violation-table thead th {
+  text-align: left;
+  padding: 8px 10px;
+  font-weight: 600;
+  color: #555;
+  background: #fafafa;
+  border-bottom: 2px solid #e0e0e0;
+  font-size: 12px;
+}
+
+.compliance-report__th-severity {
+  width: 50px;
+}
+.compliance-report__th-code {
+  width: 80px;
+}
+.compliance-report__th-message {
+  width: auto;
+}
+.compliance-report__th-cards {
+  width: 200px;
+}
+
+.compliance-report__violation-row td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: top;
+}
+
+.compliance-report__violation-row.report-severity--error {
+  background: #fffbfb;
+}
+
+.compliance-report__severity-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: #fff;
+}
+
+.report-severity--error .compliance-report__severity-tag {
+  background: #e53935;
+}
+.report-severity--warning .compliance-report__severity-tag {
+  background: #fb8c00;
+}
+.report-severity--info .compliance-report__severity-tag {
+  background: #1e88e5;
+}
+
+.compliance-report__td-code code {
+  font-size: 12px;
+  color: #888;
+  background: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.compliance-report__td-message {
+  line-height: 1.5;
+}
+
+.compliance-report__rule-type {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 2px;
+}
+
+/* ---- 违规卡牌标签 ---- */
+.compliance-report__card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.compliance-report__card-tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  color: #555;
+  white-space: nowrap;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- 空违规状态 ---- */
+.compliance-report__empty-violations {
+  text-align: center;
+  padding: 32px 16px;
+  color: #999;
+}
+
+.compliance-report__empty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e8f5e9;
+  color: #43a047;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin: 0 auto 12px;
+}
+
+.compliance-report__empty-violations p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+/* ---- 卡牌清单 ---- */
+.compliance-report__card-group {
+  margin-bottom: 20px;
+}
+
+.compliance-report__card-group-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #fafafa;
+}
+
+.compliance-report__card-group-label {
+  color: #333;
+}
+
+.compliance-report__card-group-count {
+  font-weight: 400;
+  font-size: 12px;
+  color: #888;
+}
+
+.compliance-report__card-group-subtotal {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: 12px;
+  color: #888;
+}
+
+/* 类型着色 */
+.report-type--surgery {
+  border-left: 4px solid #e53935;
+}
+.report-type--examination {
+  border-left: 4px solid #1e88e5;
+}
+.report-type--lab {
+  border-left: 4px solid #00acc1;
+}
+.report-type--medication {
+  border-left: 4px solid #43a047;
+}
+.report-type--consumable {
+  border-left: 4px solid #fb8c00;
+}
+.report-type--treatment {
+  border-left: 4px solid #8e24aa;
+}
+.report-type--nursing {
+  border-left: 4px solid #d81b60;
+}
+.report-type--consultation {
+  border-left: 4px solid #757575;
+}
+
+/* ---- 卡牌表格 ---- */
+.compliance-report__card-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.compliance-report__card-table thead th {
+  text-align: left;
+  padding: 6px 10px;
+  font-weight: 600;
+  color: #555;
+  background: #fafafa;
+  border-bottom: 2px solid #e0e0e0;
+  font-size: 12px;
+}
+
+.compliance-report__th-name {
+  width: auto;
+}
+.compliance-report__th-price {
+  width: 80px;
+}
+.compliance-report__th-dept {
+  width: 80px;
+}
+.compliance-report__th-violations {
+  width: 200px;
+}
+
+.compliance-report__card-row td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: top;
+}
+
+.compliance-report__card-row--violation {
+  background: #fffcfc;
+}
+
+.compliance-report__td-name {
+  display: flex;
+  flex-direction: column;
+}
+
+.compliance-report__card-name {
+  font-weight: 500;
+  color: #333;
+}
+
+.compliance-report__card-desc {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 1px;
+}
+
+.compliance-report__td-price {
+  font-weight: 600;
+  color: #444;
+}
+
+.compliance-report__td-dept {
+  color: #888;
+  font-size: 12px;
+}
+
+/* ---- 卡牌违规标签 ---- */
+.compliance-report__card-vio-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.compliance-report__card-vio-tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.compliance-report__card-vio-tag.report-severity--error {
+  background: #fff0f0;
+  color: #c62828;
+}
+
+.compliance-report__card-vio-tag.report-severity--warning {
+  background: #fff8e1;
+  color: #e65100;
+}
+
+.compliance-report__card-vio-tag.report-severity--info {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+/* ---- 页脚 ---- */
+.compliance-report__footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+
+.compliance-report__footer p {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.compliance-report__footer-date {
+  font-size: 11px !important;
+}
+
+/* ============================================================
+   打印样式
+   ============================================================ */
+
+@media print {
+  /* 隐藏所有非报告元素 */
+  .noprint,
+  .compliance-report-overlay {
+    display: none !important;
+  }
+
+  /* 报告容器占满整页 */
+  .compliance-report {
+    position: static;
+    box-shadow: none;
+    border-radius: 0;
+    max-width: 100%;
+    max-height: none;
+  }
+
+  .compliance-report__body {
+    padding: 20px 24px;
+    overflow: visible;
+  }
+
+  .compliance-report__header {
+    border-bottom-color: #000;
+  }
+
+  .compliance-report__title {
+    font-size: 18pt;
+  }
+
+  .compliance-report__section-title {
+    font-size: 13pt;
+  }
+
+  .compliance-report__table-label {
+    width: 120px;
+  }
+
+  /* 在打印中确保表格不分页在行中间 */
+  .compliance-report__violation-table tr,
+  .compliance-report__card-table tr {
+    page-break-inside: avoid;
+  }
+
+  .compliance-report__violation-group,
+  .compliance-report__card-group {
+    page-break-inside: avoid;
+  }
+
+  .compliance-report__section {
+    page-break-inside: auto;
+  }
+
+  /* 空状态和关闭相关在打印中隐藏 */
+  .compliance-report__empty-violations {
+    page-break-inside: avoid;
+  }
+
+  /* 打印时所有文本颜色加深 */
+  body {
+    color: #000;
+    background: #fff;
+  }
+
+  .compliance-report__meta-item,
+  .compliance-report__table-label,
+  .compliance-report__td-dept {
+    color: #555;
+  }
+
+  .compliance-report__footer {
+    border-top-color: #ccc;
+  }
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 768px) {
+  .compliance-report-overlay {
+    padding: 0;
+  }
+
+  .compliance-report {
+    border-radius: 0;
+    max-height: 100vh;
+  }
+
+  .compliance-report__body {
+    padding: 24px 20px;
+  }
+
+  .compliance-report__meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .compliance-report__actions {
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .compliance-report__actions-right {
+    justify-content: flex-end;
+  }
+
+  /* 窄屏下表格横向滚动 */
+  .compliance-report__violation-table,
+  .compliance-report__card-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .compliance-report__body {
+    padding: 16px 12px;
+  }
+
+  .compliance-report__table-label {
+    width: 80px;
+    padding: 6px 8px;
+  }
+
+  .compliance-report__table-value {
+    padding: 6px 8px;
+  }
+
+  .compliance-report__th-cards,
+  .compliance-report__th-violations {
+    width: 120px;
+  }
+}

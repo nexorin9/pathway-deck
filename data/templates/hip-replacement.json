@@ -1,0 +1,71 @@
+{
+  "id": "hip-replacement",
+  "name": "人工髋关节置换术临床路径",
+  "diseaseName": "股骨头坏死/髋关节骨关节炎",
+  "description": "适用于人工全髋关节置换术的标准化围手术期路径，涵盖术前评估、手术项目、植入耗材、术后康复和血栓预防。参照国家骨科临床路径及DRG/DIP支付标准。",
+  "requiredItemIds": ["surg-003", "cons-003", "lab-005", "lab-001", "exam-003"],
+  "optionalItemIds": [
+    "exam-001", "exam-004",
+    "cons-004", "cons-005", "cons-006",
+    "med-005", "med-013", "med-014",
+    "treat-001", "treat-004"
+  ],
+  "forbiddenCombos": [
+    ["cons-003", "cons-006"]
+  ],
+  "priceLimit": 60000,
+  "categoryPriceLimits": {
+    "植入耗材": 35000
+  },
+  "department": "骨科",
+  "rules": [
+    {
+      "id": "hip-mandatory-basics",
+      "type": "mandatory",
+      "targetIds": ["surg-003", "cons-003", "lab-005", "lab-001", "exam-003"],
+      "reason": "髋关节置换术必含：手术、假体、凝血功能、血常规和心电图",
+      "severity": "error",
+      "metadata": {}
+    },
+    {
+      "id": "hip-mandatory-anticoagulant",
+      "type": "mandatory",
+      "targetIds": ["med-005"],
+      "reason": "髋关节置换术后需常规抗凝预防深静脉血栓",
+      "severity": "warning",
+      "metadata": {}
+    },
+    {
+      "id": "hip-mandatory-rehab",
+      "type": "mandatory",
+      "targetIds": ["treat-001", "treat-004"],
+      "reason": "髋关节置换术后建议安排康复治疗",
+      "severity": "info",
+      "metadata": { "isOptional": true }
+    },
+    {
+      "id": "hip-me-prosthesis",
+      "type": "mutual_exclusion",
+      "targetIds": ["cons-003", "cons-006"],
+      "reason": "同一台手术只能选择一种髋关节假体（生物型 vs 陶瓷型）",
+      "severity": "error",
+      "metadata": { "itemAId": "cons-003", "itemBId": "cons-006" }
+    },
+    {
+      "id": "hip-price-total",
+      "type": "price_limit",
+      "targetIds": [],
+      "reason": "人工髋关节置换术 DRG 组支付限额",
+      "severity": "error",
+      "metadata": { "scope": "total", "limit": 60000 }
+    },
+    {
+      "id": "hip-price-implants",
+      "type": "price_limit",
+      "targetIds": [],
+      "reason": "植入耗材费用限额（参照集采价）",
+      "severity": "warning",
+      "metadata": { "scope": "category", "limit": 35000, "category": "植入耗材" }
+    }
+  ]
+}

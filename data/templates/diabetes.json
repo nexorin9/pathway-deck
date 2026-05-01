@@ -1,0 +1,61 @@
+{
+  "id": "diabetes",
+  "name": "2型糖尿病临床路径",
+  "diseaseName": "2型糖尿病",
+  "description": "适用于2型糖尿病（非急性并发症）的标准化诊疗路径，涵盖血糖评估、并发症筛查和药物治疗。参照国家基层糖尿病防治管理指南和医保控费标准。",
+  "requiredItemIds": ["lab-003", "lab-004", "lab-010", "lab-011"],
+  "optionalItemIds": [
+    "lab-002", "lab-012", "lab-013",
+    "exam-006", "exam-007", "exam-009",
+    "med-003", "med-006", "med-011", "med-012",
+    "treat-001"
+  ],
+  "forbiddenCombos": [],
+  "priceLimit": 3000,
+  "categoryPriceLimits": {
+    "降糖药": 500
+  },
+  "department": "内分泌科",
+  "rules": [
+    {
+      "id": "diabetes-mandatory-tests",
+      "type": "mandatory",
+      "targetIds": ["lab-003", "lab-004", "lab-010", "lab-011"],
+      "reason": "糖尿病初诊及随访必查项目：空腹血糖、糖化血红蛋白、肾功能和尿常规",
+      "severity": "error",
+      "metadata": {}
+    },
+    {
+      "id": "diabetes-mandatory-drug",
+      "type": "mandatory",
+      "targetIds": ["med-003", "med-006", "med-011", "med-012"],
+      "reason": "2型糖尿病需至少选择一种降糖药物治疗",
+      "severity": "error",
+      "metadata": { "isOptional": true }
+    },
+    {
+      "id": "diabetes-me-insulin-vs-dpp4",
+      "type": "mutual_exclusion",
+      "targetIds": ["med-006", "med-011"],
+      "reason": "胰岛素与阿卡波糖在轻度高血糖时一般不作为常规联合方案",
+      "severity": "info",
+      "metadata": { "itemAId": "med-006", "itemBId": "med-011" }
+    },
+    {
+      "id": "diabetes-price-total",
+      "type": "price_limit",
+      "targetIds": [],
+      "reason": "2型糖尿病单次就诊治疗总费用限额",
+      "severity": "warning",
+      "metadata": { "scope": "total", "limit": 3000 }
+    },
+    {
+      "id": "diabetes-price-drugs",
+      "type": "price_limit",
+      "targetIds": [],
+      "reason": "降糖药月费用限额（参照基本药物目录）",
+      "severity": "info",
+      "metadata": { "scope": "category", "limit": 500, "category": "降糖药" }
+    }
+  ]
+}

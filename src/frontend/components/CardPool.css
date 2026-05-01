@@ -1,0 +1,358 @@
+/* ============================================================
+   Pathway-Deck: 卡牌池组件样式
+   含分类选项卡、过滤栏、卡牌网格、空/加载/错误状态
+   ============================================================ */
+
+/* ---- 容器 ---- */
+.card-pool {
+  padding: 0;
+}
+
+/* ---- 分类选项卡 ---- */
+.card-pool__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.card-pool__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  background: #fff;
+  color: #555;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.card-pool__tab:hover {
+  background: #f5f5f5;
+  border-color: #ccc;
+}
+
+.card-pool__tab--active {
+  background: #1a73e8;
+  color: #fff;
+  border-color: #1a73e8;
+}
+
+.card-pool__tab--active:hover {
+  background: #1557b0;
+}
+
+/* 类型色系标签（active 时用类型色） */
+.card-pool__tab--surgery.card-pool__tab--active { background: #e53935; border-color: #e53935; }
+.card-pool__tab--examination.card-pool__tab--active { background: #1e88e5; border-color: #1e88e5; }
+.card-pool__tab--lab_test.card-pool__tab--active { background: #00acc1; border-color: #00acc1; }
+.card-pool__tab--medication.card-pool__tab--active { background: #43a047; border-color: #43a047; }
+.card-pool__tab--consumable.card-pool__tab--active { background: #fb8c00; border-color: #fb8c00; }
+.card-pool__tab--treatment.card-pool__tab--active { background: #8e24aa; border-color: #8e24aa; }
+.card-pool__tab--nursing.card-pool__tab--active { background: #d81b60; border-color: #d81b60; }
+.card-pool__tab--consultation.card-pool__tab--active { background: #757575; border-color: #757575; }
+
+.card-pool__tab-count {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+/* ---- 过滤栏 ---- */
+.card-pool__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* 搜索框 */
+.card-pool__search {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+}
+
+.card-pool__search-input {
+  width: 100%;
+  padding: 8px 32px 8px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #333;
+  background: #fff;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.card-pool__search-input:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
+}
+
+.card-pool__search-input::placeholder {
+  color: #bbb;
+}
+
+.card-pool__search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+  line-height: 1;
+}
+
+.card-pool__search-clear:hover {
+  color: #555;
+}
+
+/* 下拉选择 */
+.card-pool__select {
+  padding: 8px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #333;
+  background: #fff;
+  cursor: pointer;
+  min-width: 120px;
+  transition: border-color 0.2s ease;
+}
+
+.card-pool__select:focus {
+  outline: none;
+  border-color: #1a73e8;
+}
+
+/* 价格区间 */
+.card-pool__price-range {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-pool__price-input {
+  width: 80px;
+  padding: 8px 8px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #333;
+  text-align: center;
+  transition: border-color 0.2s ease;
+}
+
+.card-pool__price-input:focus {
+  outline: none;
+  border-color: #1a73e8;
+}
+
+.card-pool__price-input::-webkit-outer-spin-button,
+.card-pool__price-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.card-pool__price-input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+.card-pool__price-sep {
+  color: #999;
+  font-size: 13px;
+}
+
+/* ---- 信息栏 ---- */
+.card-pool__info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #888;
+}
+
+.card-pool__info strong {
+  color: #333;
+}
+
+.card-pool__info-total {
+  color: #bbb;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.card-pool__info-max {
+  color: #bbb;
+  font-size: 12px;
+}
+
+/* ---- 卡牌网格 ---- */
+.card-pool__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  padding: 8px 0;
+  justify-items: center;
+}
+
+/* ---- 加载状态 ---- */
+.card-pool__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  color: #999;
+}
+
+.card-pool__loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #e0e0e0;
+  border-top-color: #1a73e8;
+  border-radius: 50%;
+  animation: card-pool-spin 0.8s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes card-pool-spin {
+  to { transform: rotate(360deg); }
+}
+
+.card-pool__loading p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ---- 空状态 ---- */
+.card-pool__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.card-pool__empty-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.card-pool__empty-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #555;
+}
+
+.card-pool__empty-hint {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #999;
+}
+
+.card-pool__clear-btn {
+  padding: 8px 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fff;
+  color: #555;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.card-pool__clear-btn:hover {
+  background: #f5f5f5;
+  border-color: #ccc;
+}
+
+/* ---- 错误状态 ---- */
+.card-pool__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.card-pool__error-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.card-pool__error-message {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #e53935;
+}
+
+.card-pool__retry-btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #1a73e8;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.card-pool__retry-btn:hover {
+  background: #1557b0;
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 768px) {
+  .card-pool__tabs {
+    gap: 6px;
+  }
+
+  .card-pool__tab {
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+
+  .card-pool__filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .card-pool__search {
+    max-width: none;
+  }
+
+  .card-pool__price-range {
+    justify-content: flex-start;
+  }
+
+  .card-pool__info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .card-pool__grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+}

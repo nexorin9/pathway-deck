@@ -1,0 +1,308 @@
+/* ============================================================
+   Pathway-Deck: 卡牌组件样式
+   含 3D 翻转动画、类型颜色映射、违规高亮
+   ============================================================ */
+
+/* ---- 卡牌容器 ---- */
+.pathway-card {
+  width: var(--pd-card-width);
+  height: var(--pd-card-height);
+  perspective: 800px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---- 翻转容器 ---- */
+.pathway-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  border-radius: 12px;
+}
+
+.pathway-card__inner--flipped {
+  transform: rotateY(180deg);
+}
+
+/* ---- 卡牌正反面 ---- */
+.pathway-card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--pd-card-border-radius);
+  overflow: hidden;
+  box-shadow: var(--pd-card-box-shadow);
+  transition: box-shadow var(--pd-transition-slow);
+}
+
+.pathway-card:hover .pathway-card__face {
+  box-shadow: var(--pd-card-box-shadow-hover);
+}
+
+.pathway-card__face--front {
+  background: var(--pd-color-bg-card);
+  border: 2px solid transparent;
+}
+
+.pathway-card__face--back {
+  background: var(--pd-color-bg-card);
+  border: 2px solid var(--pd-color-border);
+  transform: rotateY(180deg);
+}
+
+/* ---- 颜色条（顶部，按类型） ---- */
+.pathway-card__color-bar {
+  height: 8px;
+  flex-shrink: 0;
+}
+
+/* 类型颜色映射 */
+.card-red .pathway-card__color-bar { background: var(--pd-color-surgery); }
+.card-red.pathway-card { --card-color: var(--pd-color-surgery); }
+
+.card-blue .pathway-card__color-bar { background: var(--pd-color-examination); }
+.card-blue.pathway-card { --card-color: var(--pd-color-examination); }
+
+.card-cyan .pathway-card__color-bar { background: var(--pd-color-lab); }
+.card-cyan.pathway-card { --card-color: var(--pd-color-lab); }
+
+.card-green .pathway-card__color-bar { background: var(--pd-color-medication); }
+.card-green.pathway-card { --card-color: var(--pd-color-medication); }
+
+.card-orange .pathway-card__color-bar { background: var(--pd-color-consumable); }
+.card-orange.pathway-card { --card-color: var(--pd-color-consumable); }
+
+.card-purple .pathway-card__color-bar { background: var(--pd-color-treatment); }
+.card-purple.pathway-card { --card-color: var(--pd-color-treatment); }
+
+.card-pink .pathway-card__color-bar { background: var(--pd-color-nursing); }
+.card-pink.pathway-card { --card-color: var(--pd-color-nursing); }
+
+.card-gray .pathway-card__color-bar { background: var(--pd-color-consultation); }
+.card-gray.pathway-card { --card-color: var(--pd-color-consultation); }
+
+/* ---- 类型标签 ---- */
+.pathway-card__type-badge {
+  position: absolute;
+  top: 14px;
+  right: 10px;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
+  background: var(--card-color, #757575);
+  opacity: 0.85;
+  line-height: 1.4;
+}
+
+/* ---- 卡牌名称 ---- */
+.pathway-card__name {
+  flex: 1;
+  padding: 14px 12px 8px;
+  font-size: var(--pd-font-md);
+  font-weight: var(--pd-font-weight-semibold);
+  color: var(--pd-color-text-primary);
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  word-break: break-all;
+}
+
+/* ---- 底部信息 ---- */
+.pathway-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--pd-space-sm) 12px;
+  border-top: 1px solid var(--pd-color-border-light);
+  flex-shrink: 0;
+}
+
+.pathway-card__price {
+  font-size: var(--pd-font-lg);
+  font-weight: var(--pd-font-weight-bold);
+  color: var(--pd-color-error-border);
+}
+
+.pathway-card__department {
+  font-size: var(--pd-font-xs);
+  color: var(--pd-color-text-muted);
+  background: var(--pd-color-bg-hover);
+  padding: 2px 8px;
+  border-radius: var(--pd-radius-md);
+}
+
+/* ---- 违规角标 ---- */
+.pathway-card__violation-badge {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  z-index: 2;
+}
+
+/* ---- 违规高亮 + 选中状态 ---- */
+.pathway-card--violation .pathway-card__face--front {
+  border-color: var(--pd-color-error-border);
+  box-shadow: 0 2px 12px rgba(229, 57, 53, 0.25);
+}
+
+.pathway-card--selected .pathway-card__face--front {
+  border-color: var(--pd-color-primary);
+  box-shadow: 0 2px 12px rgba(30, 136, 229, 0.25);
+}
+
+/* ---- 高亮状态（从规则面板点击违规触发） ---- */
+.pathway-card--highlighted .pathway-card__face--front {
+  border-color: var(--pd-color-warning);
+  box-shadow: 0 0 0 3px rgba(251, 140, 0, 0.35), 0 2px 12px rgba(251, 140, 0, 0.2);
+  animation: pathway-card-pulse 1.2s ease-in-out 2;
+}
+
+@keyframes pathway-card-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(251, 140, 0, 0.35), 0 2px 12px rgba(251, 140, 0, 0.2); }
+  50% { box-shadow: 0 0 0 6px rgba(251, 140, 0, 0.15), 0 2px 12px rgba(251, 140, 0, 0.15); }
+}
+
+.pathway-card--highlighted.pathway-card--violation .pathway-card__face--front {
+  border-color: var(--pd-color-error-border);
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.35), 0 2px 12px rgba(229, 57, 53, 0.2);
+}
+
+/* ---- 背面样式 ---- */
+.pathway-card__back-header {
+  padding: 12px 12px 8px;
+  font-size: var(--pd-font-base);
+  font-weight: var(--pd-font-weight-bold);
+  color: var(--pd-color-text-secondary);
+  border-bottom: 1px solid var(--pd-color-border-light);
+  text-align: center;
+}
+
+.pathway-card__violation-list {
+  flex: 1;
+  list-style: none;
+  padding: 8px 12px;
+  margin: 0;
+  overflow-y: auto;
+}
+
+.pathway-card__violation-item {
+  font-size: var(--pd-font-sm);
+  line-height: 1.5;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  border-radius: var(--pd-radius-sm);
+  background: var(--pd-color-bg-subtle);
+  border-left: 3px solid var(--pd-color-border);
+}
+
+.pathway-card__violation-item.violation-error {
+  background: var(--pd-color-error-bg);
+  border-left-color: var(--pd-color-error-border);
+}
+
+.pathway-card__violation-item.violation-warning {
+  background: var(--pd-color-warning-bg);
+  border-left-color: var(--pd-color-warning);
+}
+
+.pathway-card__violation-item.violation-info {
+  background: var(--pd-color-info-bg);
+  border-left-color: var(--pd-color-info);
+}
+
+.pathway-card__violation-severity {
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.violation-error .pathway-card__violation-severity { color: var(--pd-color-error-border); }
+.violation-warning .pathway-card__violation-severity { color: var(--pd-color-warning); }
+.violation-info .pathway-card__violation-severity { color: var(--pd-color-info); }
+
+.pathway-card__violation-message {
+  color: #555;
+}
+
+.violation-error .pathway-card__violation-badge { background: var(--pd-color-error-border); }
+.violation-warning .pathway-card__violation-badge { background: var(--pd-color-warning); }
+
+/* ---- 背面空状态 ---- */
+.pathway-card__back-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--pd-space-md);
+  color: var(--pd-color-text-muted);
+  text-align: center;
+}
+
+.pathway-card__back-empty-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--pd-color-success-bg);
+  color: var(--pd-color-medication);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: var(--pd-font-weight-bold);
+  margin-bottom: var(--pd-space-sm);
+}
+
+.pathway-card__back-empty p {
+  margin: 2px 0;
+  font-size: var(--pd-font-base);
+}
+
+.pathway-card__back-empty-hint {
+  font-size: var(--pd-font-xs) !important;
+  color: var(--pd-color-text-placeholder);
+}
+
+/* ---- 背面底部提示 ---- */
+.pathway-card__back-footer {
+  padding: var(--pd-space-sm) 12px;
+  font-size: var(--pd-font-xs);
+  color: var(--pd-color-text-placeholder);
+  text-align: center;
+  border-top: 1px solid var(--pd-color-border-light);
+  flex-shrink: 0;
+}
+
+/* ---- 响应式适配 ---- */
+@media (max-width: 600px) {
+  .pathway-card {
+    width: var(--pd-card-width-sm);
+    height: var(--pd-card-height-sm);
+  }
+  .pathway-card__name {
+    font-size: var(--pd-font-sm);
+    padding: 10px 8px 6px;
+  }
+  .pathway-card__price {
+    font-size: var(--pd-font-base);
+  }
+}

@@ -1,0 +1,307 @@
+/* ============================================================
+   Pathway-Deck: 首页样式
+   ============================================================ */
+
+.home-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+/* ---- 欢迎横幅 ---- */
+.home-page__hero {
+  text-align: center;
+  padding: 48px 24px 40px;
+  background: linear-gradient(135deg, #e8eaf6 0%, #f5f5ff 100%);
+  border-radius: 16px;
+  margin-bottom: 40px;
+}
+
+.home-page__hero-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a237e;
+  margin: 0 0 12px;
+  letter-spacing: -0.5px;
+}
+
+.home-page__hero-subtitle {
+  font-size: 16px;
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto 28px;
+  line-height: 1.7;
+}
+
+.home-page__hero-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.home-page__btn {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.1s;
+  cursor: pointer;
+  border: none;
+}
+
+.home-page__btn:active {
+  transform: scale(0.97);
+}
+
+.home-page__btn--primary {
+  background: #1a237e;
+  color: #fff;
+}
+
+.home-page__btn--primary:hover {
+  background: #283593;
+}
+
+.home-page__btn--secondary {
+  background: #fff;
+  color: #1a237e;
+  border: 1px solid #c5cae9;
+}
+
+.home-page__btn--secondary:hover {
+  background: #f5f5ff;
+}
+
+.home-page__btn--small {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+/* ---- 通用区块 ---- */
+.home-page__section {
+  margin-bottom: 40px;
+}
+
+.home-page__section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #222;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-page__section-count {
+  font-size: 13px;
+  font-weight: 400;
+  color: #999;
+}
+
+/* ---- 步骤 ---- */
+.home-page__steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.home-page__step {
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  position: relative;
+  border: 1px solid #eee;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.home-page__step:hover {
+  border-color: #c5cae9;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.home-page__step-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.home-page__step-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1a237e;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-page__step-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 6px;
+}
+
+.home-page__step-desc {
+  font-size: 12px;
+  color: #777;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ---- 模板网格 ---- */
+.home-page__template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.home-page__template-card {
+  display: block;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 16px 18px;
+  text-decoration: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.home-page__template-card:hover {
+  border-color: #c5cae9;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.home-page__template-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a237e;
+  margin: 0 0 6px;
+}
+
+.home-page__template-meta {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.home-page__template-dept {
+  background: #f5f5f5;
+  padding: 1px 8px;
+  border-radius: 4px;
+}
+
+.home-page__template-stats {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: #666;
+}
+
+/* ---- 最近卡组 ---- */
+.home-page__deck-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-page__deck-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.home-page__deck-item:hover {
+  border-color: #c5cae9;
+}
+
+.home-page__deck-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-page__deck-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.home-page__deck-disease {
+  font-size: 12px;
+  color: #888;
+  background: #f0f0f0;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.home-page__deck-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: #999;
+}
+
+/* ---- 加载/空状态 ---- */
+.home-page__loading,
+.home-page__empty {
+  padding: 32px;
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+.home-page__empty p {
+  margin: 0 0 12px;
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 768px) {
+  .home-page {
+    padding: 20px 12px 40px;
+  }
+
+  .home-page__hero {
+    padding: 32px 16px 28px;
+  }
+
+  .home-page__hero-title {
+    font-size: 26px;
+  }
+
+  .home-page__hero-subtitle {
+    font-size: 14px;
+  }
+
+  .home-page__steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .home-page__steps {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page__template-grid {
+    grid-template-columns: 1fr;
+  }
+}

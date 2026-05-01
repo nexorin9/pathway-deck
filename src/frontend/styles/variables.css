@@ -1,0 +1,219 @@
+/* ============================================================
+   Pathway-Deck: Design System — CSS 自定义属性
+   ============================================================ */
+
+:root {
+  /* ---- 主色调：医疗蓝 ---- */
+  --pd-color-primary: #1a73e8;
+  --pd-color-primary-dark: #1557b0;
+  --pd-color-primary-light: #4a90d9;
+  --pd-color-primary-bg: #e8f0fe;
+  --pd-color-primary-text: #1a237e;
+
+  /* ---- 中性色 ---- */
+  --pd-color-bg: #f8f9fc;
+  --pd-color-bg-card: #ffffff;
+  --pd-color-bg-subtle: #fafbfc;
+  --pd-color-bg-hover: #f5f5f5;
+  --pd-color-bg-selected: #f0f6ff;
+
+  --pd-color-border: #e0e0e0;
+  --pd-color-border-light: #eee;
+  --pd-color-border-focus: #1a73e8;
+
+  --pd-color-text-primary: #222222;
+  --pd-color-text-secondary: #555555;
+  --pd-color-text-tertiary: #888888;
+  --pd-color-text-muted: #999999;
+  --pd-color-text-placeholder: #bbbbbb;
+
+  /* ---- 语义色 ---- */
+  --pd-color-success: #2e7d32;
+  --pd-color-success-bg: #e8f5e9;
+  --pd-color-error: #c62828;
+  --pd-color-error-bg: #fff5f5;
+  --pd-color-error-border: #e53935;
+  --pd-color-warning: #fb8c00;
+  --pd-color-warning-bg: #fff8e1;
+  --pd-color-info: #1e88e5;
+  --pd-color-info-bg: #e3f2fd;
+
+  /* ---- 类别色标（医疗类型对应颜色） ---- */
+  --pd-color-surgery: #e53935;
+  --pd-color-examination: #1e88e5;
+  --pd-color-lab: #00acc1;
+  --pd-color-medication: #43a047;
+  --pd-color-consumable: #fb8c00;
+  --pd-color-treatment: #8e24aa;
+  --pd-color-nursing: #d81b60;
+  --pd-color-consultation: #757575;
+
+  /* ---- 导航栏 ---- */
+  --pd-nav-bg: #ffffff;
+  --pd-nav-border: var(--pd-color-border);
+  --pd-nav-text: #1a237e;
+  --pd-nav-link: #555555;
+  --pd-nav-link-hover-bg: #f5f5f5;
+  --pd-nav-link-active-bg: #e8eaf6;
+  --pd-nav-height: 52px;
+
+  /* ---- 卡牌 ---- */
+  --pd-card-width: 200px;
+  --pd-card-height: 280px;
+  --pd-card-width-sm: 160px;
+  --pd-card-height-sm: 230px;
+  --pd-card-border-radius: 12px;
+  --pd-card-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --pd-card-box-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.18);
+  --pd-card-transition: all 0.2s ease;
+
+  /* ---- 间距 ---- */
+  --pd-space-xs: 4px;
+  --pd-space-sm: 8px;
+  --pd-space-md: 16px;
+  --pd-space-lg: 24px;
+  --pd-space-xl: 32px;
+
+  /* ---- 圆角 ---- */
+  --pd-radius-sm: 6px;
+  --pd-radius-md: 8px;
+  --pd-radius-lg: 12px;
+  --pd-radius-xl: 16px;
+  --pd-radius-round: 20px;
+
+  /* ---- 阴影 ---- */
+  --pd-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --pd-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --pd-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --pd-shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.18);
+
+  /* ---- 字体 ---- */
+  --pd-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans SC', sans-serif;
+  --pd-font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+
+  --pd-font-xs: 11px;
+  --pd-font-sm: 12px;
+  --pd-font-base: 13px;
+  --pd-font-md: 14px;
+  --pd-font-lg: 15px;
+  --pd-font-xl: 17px;
+  --pd-font-2xl: 20px;
+  --pd-font-3xl: 24px;
+  --pd-font-hero: 36px;
+
+  --pd-font-weight-normal: 400;
+  --pd-font-weight-medium: 500;
+  --pd-font-weight-semibold: 600;
+  --pd-font-weight-bold: 700;
+  --pd-font-weight-extrabold: 800;
+
+  --pd-line-height-tight: 1.25;
+  --pd-line-height-normal: 1.5;
+  --pd-line-height-relaxed: 1.7;
+
+  /* ---- 过渡 ---- */
+  --pd-transition-fast: 0.15s ease;
+  --pd-transition-normal: 0.2s ease;
+  --pd-transition-slow: 0.3s ease;
+
+  /* ---- z-index ---- */
+  --pd-z-nav: 100;
+  --pd-z-overlay: 1000;
+  --pd-z-toast: 9999;
+  --pd-z-drag-overlay: 500;
+
+  /* ---- 布局 ---- */
+  --pd-layout-max-width: 1600px;
+  --pd-layout-content-width: 1200px;
+}
+
+/* ============================================================
+   暗色主题
+   ============================================================ */
+
+@media (prefers-color-scheme: dark) {
+  .pd-theme-auto {
+    --pd-color-bg: #1a1a2e;
+    --pd-color-bg-card: #25253e;
+    --pd-color-bg-subtle: #2a2a44;
+    --pd-color-bg-hover: #333355;
+    --pd-color-bg-selected: #2a2a50;
+
+    --pd-color-border: #3a3a5c;
+    --pd-color-border-light: #333355;
+    --pd-color-border-focus: #5b9cf5;
+
+    --pd-color-text-primary: #e8e8f0;
+    --pd-color-text-secondary: #b0b0c8;
+    --pd-color-text-tertiary: #8888aa;
+    --pd-color-text-muted: #666688;
+    --pd-color-text-placeholder: #555577;
+
+    --pd-color-success: #66bb6a;
+    --pd-color-success-bg: #1b3a1b;
+    --pd-color-error: #ef5350;
+    --pd-color-error-bg: #3a1b1b;
+    --pd-color-warning: #ffa726;
+    --pd-color-warning-bg: #3a2e1b;
+    --pd-color-info: #42a5f5;
+    --pd-color-info-bg: #1b2e3a;
+
+    --pd-nav-bg: #1e1e38;
+    --pd-nav-border: #3a3a5c;
+    --pd-nav-text: #b0b0ff;
+    --pd-nav-link: #9999bb;
+    --pd-nav-link-hover-bg: #2a2a44;
+    --pd-nav-link-active-bg: #2a2a50;
+
+    --pd-card-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --pd-card-box-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.4);
+
+    --pd-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --pd-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --pd-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --pd-shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.pd-theme-dark {
+  --pd-color-bg: #1a1a2e;
+  --pd-color-bg-card: #25253e;
+  --pd-color-bg-subtle: #2a2a44;
+  --pd-color-bg-hover: #333355;
+  --pd-color-bg-selected: #2a2a50;
+
+  --pd-color-border: #3a3a5c;
+  --pd-color-border-light: #333355;
+  --pd-color-border-focus: #5b9cf5;
+
+  --pd-color-text-primary: #e8e8f0;
+  --pd-color-text-secondary: #b0b0c8;
+  --pd-color-text-tertiary: #8888aa;
+  --pd-color-text-muted: #666688;
+  --pd-color-text-placeholder: #555577;
+
+  --pd-color-success: #66bb6a;
+  --pd-color-success-bg: #1b3a1b;
+  --pd-color-error: #ef5350;
+  --pd-color-error-bg: #3a1b1b;
+  --pd-color-warning: #ffa726;
+  --pd-color-warning-bg: #3a2e1b;
+  --pd-color-info: #42a5f5;
+  --pd-color-info-bg: #1b2e3a;
+
+  --pd-nav-bg: #1e1e38;
+  --pd-nav-border: #3a3a5c;
+  --pd-nav-text: #b0b0ff;
+  --pd-nav-link: #9999bb;
+  --pd-nav-link-hover-bg: #2a2a44;
+  --pd-nav-link-active-bg: #2a2a50;
+
+  --pd-card-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --pd-card-box-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.4);
+
+  --pd-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --pd-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --pd-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --pd-shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.45);
+}

@@ -1,0 +1,281 @@
+/* ============================================================
+   Pathway-Deck: 主应用布局样式
+   ============================================================ */
+
+.app {
+  min-height: 100vh;
+  background: var(--pd-color-bg);
+  color: var(--pd-color-text-primary);
+}
+
+.app__main {
+  min-height: calc(100vh - var(--pd-nav-height));
+}
+
+/* ---- 构筑器页面 ---- */
+
+.deck-builder {
+  padding: var(--pd-space-lg);
+  max-width: var(--pd-layout-max-width);
+  margin: 0 auto;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ---- 头部 ---- */
+.deck-builder__header {
+  margin-bottom: var(--pd-space-md);
+}
+
+.deck-builder__heading {
+  font-size: var(--pd-font-3xl);
+  margin: 0;
+  color: var(--pd-color-text-primary);
+}
+
+.deck-builder__subtitle {
+  color: var(--pd-color-text-secondary);
+  margin: var(--pd-space-xs) 0 0;
+  font-size: var(--pd-font-md);
+}
+
+/* ---- 左右两栏布局 ---- */
+.deck-builder__layout {
+  display: flex;
+  gap: var(--pd-space-lg);
+  align-items: flex-start;
+}
+
+.deck-builder__pool {
+  flex: 1;
+  min-width: 0;
+}
+
+.deck-builder__deck {
+  width: 480px;
+  flex-shrink: 0;
+}
+
+/* ---- 模板选择工具栏 ---- */
+.deck-builder__toolbar {
+  display: flex;
+  gap: var(--pd-space-md);
+  margin-bottom: var(--pd-space-md);
+}
+
+.deck-builder__toolbar .template-selector {
+  flex: 1;
+  min-width: 0;
+}
+
+.deck-builder__check-indicator {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 18px;
+  flex-shrink: 0;
+}
+
+.deck-builder__check-badge {
+  font-size: var(--pd-font-sm);
+  font-weight: var(--pd-font-weight-semibold);
+  padding: 4px 10px;
+  border-radius: var(--pd-radius-round);
+}
+
+.deck-builder__check-badge--pass {
+  background: var(--pd-color-success-bg);
+  color: var(--pd-color-success);
+}
+
+.deck-builder__check-badge--fail {
+  background: var(--pd-color-error-bg);
+  color: var(--pd-color-error);
+}
+
+/* ---- 生成报告按钮 ---- */
+.deck-builder__report-btn {
+  margin-left: var(--pd-space-sm);
+  padding: 4px 14px;
+  border-radius: var(--pd-radius-sm);
+  font-size: var(--pd-font-sm);
+  font-weight: var(--pd-font-weight-semibold);
+  cursor: pointer;
+  border: 1px solid var(--pd-color-primary);
+  background: var(--pd-color-primary);
+  color: #fff;
+  transition: background var(--pd-transition-normal), border-color var(--pd-transition-normal);
+  white-space: nowrap;
+}
+
+.deck-builder__report-btn:hover {
+  background: var(--pd-color-primary-dark);
+  border-color: var(--pd-color-primary-dark);
+}
+
+/* ---- 规则编辑按钮 ---- */
+.deck-builder__rule-btn {
+  padding: 4px 14px;
+  border-radius: var(--pd-radius-sm);
+  font-size: var(--pd-font-sm);
+  font-weight: var(--pd-font-weight-semibold);
+  cursor: pointer;
+  border: 1px solid var(--pd-color-border, #d0d0d0);
+  background: #fff;
+  color: var(--pd-color-text-secondary);
+  transition: all var(--pd-transition-normal);
+  white-space: nowrap;
+  position: relative;
+}
+
+.deck-builder__rule-btn:hover {
+  background: #f5f5f5;
+  border-color: #bbb;
+}
+
+.deck-builder__rule-btn--active {
+  background: #fff8e1;
+  border-color: #ffb300;
+  color: #e65100;
+}
+
+.deck-builder__rule-btn-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #ff5722;
+  border-radius: 50%;
+  margin-left: 4px;
+  vertical-align: super;
+}
+
+/* ---- 假设规则指示器 ---- */
+.deck-builder__hyp-indicator {
+  font-size: var(--pd-font-sm);
+  font-weight: var(--pd-font-weight-semibold);
+  padding: 4px 10px;
+  border-radius: var(--pd-radius-round);
+  background: #fff8e1;
+  color: #e65100;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---- 合规检查面板（底部） ---- */
+.deck-builder__panel {
+  margin-top: 20px;
+}
+
+/* ---- 响应式：窄屏调整为上下布局 ---- */
+@media (max-width: 1024px) {
+  .deck-builder__layout {
+    flex-direction: column;
+  }
+
+  .deck-builder__deck {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .deck-builder__toolbar {
+    flex-direction: column;
+  }
+
+  .deck-builder__check-indicator {
+    padding-top: 0;
+    align-self: flex-end;
+  }
+
+  .deck-builder__heading {
+    font-size: var(--pd-font-2xl);
+  }
+
+  .deck-builder__toolbar {
+    padding: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .deck-builder {
+    padding: var(--pd-space-sm);
+  }
+
+  .deck-builder__heading {
+    font-size: var(--pd-font-2xl);
+  }
+
+  .deck-builder__toolbar {
+    padding: var(--pd-space-sm) var(--pd-space-md);
+  }
+}
+
+/* ---- 工具栏操作区 ---- */
+.deck-builder__toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.deck-builder__save-btn,
+.deck-builder__export-btn,
+.deck-builder__import-btn {
+  padding: 4px 14px;
+  border-radius: var(--pd-radius-sm);
+  font-size: var(--pd-font-sm);
+  font-weight: var(--pd-font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--pd-transition-normal);
+  white-space: nowrap;
+}
+
+.deck-builder__save-btn {
+  border: 1px solid var(--pd-color-border, #d0d0d0);
+  background: #fff;
+  color: var(--pd-color-text-primary);
+}
+
+.deck-builder__save-btn:hover {
+  background: #f0f0f0;
+}
+
+/* ---- 导出按钮 ---- */
+.deck-builder__export-btn {
+  border: 1px solid var(--pd-color-primary, #1a73e8);
+  background: #e8f0fe;
+  color: var(--pd-color-primary, #1a73e8);
+}
+
+.deck-builder__export-btn:hover {
+  background: #d2e3fc;
+}
+
+/* ---- 导入按钮 ---- */
+.deck-builder__import-btn {
+  border: 1px solid var(--pd-color-success, #2e7d32);
+  background: #e8f5e9;
+  color: var(--pd-color-success, #2e7d32);
+}
+
+.deck-builder__import-btn:hover {
+  background: #c8e6c9;
+}
+
+.deck-builder__import-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.deck-builder__save-status {
+  font-size: var(--pd-font-xs);
+  white-space: nowrap;
+}
+
+.deck-builder__save-status--saving {
+  color: var(--pd-color-info, #1a73e8);
+}
+
+.deck-builder__save-status--saved {
+  color: var(--pd-color-success, #2e7d32);
+}

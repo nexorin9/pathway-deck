@@ -1,0 +1,89 @@
+{
+  "id": "coronary-pci",
+  "name": "冠状动脉粥样硬化性心脏病介入治疗路径",
+  "diseaseName": "冠状动脉粥样硬化性心脏病（PCI）",
+  "description": "适用于冠心病经皮冠状动脉介入治疗（PCI）的标准化围手术期路径，涵盖术前评估、介入手术、双联抗血小板治疗、术后管理。参照国家心内科临床路径及DIP/DRG支付标准。",
+  "requiredItemIds": ["surg-004", "lab-001", "lab-005", "lab-016", "exam-003", "med-004", "med-025"],
+  "optionalItemIds": [
+    "cons-002", "cons-010", "cons-011", "cons-012", "cons-013",
+    "med-020", "med-021", "med-022", "med-023", "med-024", "med-026",
+    "exam-004", "exam-013", "exam-008",
+    "lab-010", "lab-012", "lab-017", "lab-011",
+    "surg-006"
+  ],
+  "forbiddenCombos": [
+    ["cons-002", "cons-011"],
+    ["cons-002", "cons-010"]
+  ],
+  "priceLimit": 55000,
+  "categoryPriceLimits": {
+    "介入耗材": 20000
+  },
+  "department": "心内科",
+  "rules": [
+    {
+      "id": "chd-mandatory-basics",
+      "type": "mandatory",
+      "targetIds": ["surg-004", "lab-001", "lab-005", "lab-016", "exam-003", "med-004", "med-025"],
+      "reason": "PCI必含：介入手术、血常规、凝血功能、心肌肌钙蛋白、心电图、阿司匹林、术中肝素",
+      "severity": "error",
+      "metadata": {}
+    },
+    {
+      "id": "chd-mandatory-dapt",
+      "type": "mandatory",
+      "targetIds": ["med-004", "med-020"],
+      "reason": "PCI术后需双联抗血小板治疗（阿司匹林+氯吡格雷）至少6个月",
+      "severity": "error",
+      "metadata": { "minCount": 2 }
+    },
+    {
+      "id": "chd-mandatory-statin",
+      "type": "mandatory",
+      "targetIds": ["med-022", "med-023"],
+      "reason": "冠心病患者需长期他汀类药物降脂治疗",
+      "severity": "warning",
+      "metadata": { "isOptional": true }
+    },
+    {
+      "id": "chd-mandatory-nitrate",
+      "type": "mandatory",
+      "targetIds": ["med-024"],
+      "reason": "PCI围术期建议备血管扩张药物防冠脉痉挛",
+      "severity": "info",
+      "metadata": { "isOptional": true }
+    },
+    {
+      "id": "chd-me-stent-brand",
+      "type": "mutual_exclusion",
+      "targetIds": ["cons-002", "cons-011"],
+      "reason": "同一台介入手术不得混用国产与进口冠状动脉支架",
+      "severity": "error",
+      "metadata": { "itemAId": "cons-002", "itemBId": "cons-011" }
+    },
+    {
+      "id": "chd-me-stent-vs-balloon",
+      "type": "mutual_exclusion",
+      "targetIds": ["cons-002", "cons-010"],
+      "reason": "同一病变部位支架植入与药物球囊扩张为替代方案，不可重复计费",
+      "severity": "warning",
+      "metadata": { "itemAId": "cons-002", "itemBId": "cons-010" }
+    },
+    {
+      "id": "chd-price-total",
+      "type": "price_limit",
+      "targetIds": [],
+      "reason": "冠心病介入治疗DRG组支付限额（参照DIP分值）",
+      "severity": "error",
+      "metadata": { "scope": "total", "limit": 55000 }
+    },
+    {
+      "id": "chd-price-implants",
+      "type": "price_limit",
+      "targetIds": [],
+      "reason": "介入耗材费用限额（参照国家集采价）",
+      "severity": "warning",
+      "metadata": { "scope": "category", "limit": 20000, "category": "介入耗材" }
+    }
+  ]
+}

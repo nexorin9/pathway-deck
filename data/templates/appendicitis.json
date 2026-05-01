@@ -1,0 +1,81 @@
+{
+  "id": "appendicitis",
+  "name": "急性阑尾炎（腹腔镜）临床路径",
+  "diseaseName": "急性阑尾炎",
+  "description": "适用于急性阑尾炎腹腔镜阑尾切除术的标准化围手术期路径，涵盖术前诊断评估、手术、术后抗感染及镇痛管理。参照国家卫健委普外科临床路径及 DRG 支付标准。",
+  "requiredItemIds": ["surg-005", "lab-001", "lab-006", "exam-012"],
+  "optionalItemIds": [
+    "cons-001", "cons-009",
+    "exam-001", "exam-003", "exam-008",
+    "lab-007", "lab-002",
+    "med-001", "med-013", "med-017",
+    "med-015", "med-018",
+    "treat-003"
+  ],
+  "forbiddenCombos": [
+    ["med-001", "med-013"]
+  ],
+  "priceLimit": 15000,
+  "categoryPriceLimits": {
+    "手术耗材": 3000
+  },
+  "department": "普外科",
+  "rules": [
+    {
+      "id": "appendicitis-mandatory-basics",
+      "type": "mandatory",
+      "targetIds": ["surg-005", "lab-001", "lab-006", "exam-012"],
+      "reason": "急性阑尾炎急诊必查项目：腹腔镜手术、血常规、CRP和腹部立位平片",
+      "severity": "error",
+      "metadata": {}
+    },
+    {
+      "id": "appendicitis-mandatory-abx",
+      "type": "mandatory",
+      "targetIds": ["med-001", "med-013", "med-017"],
+      "reason": "急性阑尾炎术后需至少选择一种抗感染药物",
+      "severity": "error",
+      "metadata": { "isOptional": true }
+    },
+    {
+      "id": "appendicitis-mandatory-preop",
+      "type": "mandatory",
+      "targetIds": ["exam-003", "exam-008"],
+      "reason": "建议完善术前心肺评估",
+      "severity": "info",
+      "metadata": { "isOptional": true }
+    },
+    {
+      "id": "appendicitis-me-cephalosporins",
+      "type": "mutual_exclusion",
+      "targetIds": ["med-001", "med-013"],
+      "reason": "头孢曲松与头孢呋辛均属头孢类抗生素，重复用药不符合抗菌药物管理规定",
+      "severity": "warning",
+      "metadata": { "itemAId": "med-001", "itemBId": "med-013" }
+    },
+    {
+      "id": "appendicitis-price-total",
+      "type": "price_limit",
+      "targetIds": [],
+      "reason": "腹腔镜阑尾切除术 DRG 支付限额",
+      "severity": "error",
+      "metadata": { "scope": "total", "limit": 15000 }
+    },
+    {
+      "id": "appendicitis-price-consumables",
+      "type": "price_limit",
+      "targetIds": [],
+      "reason": "手术耗材费用限额（参照集中采购价）",
+      "severity": "warning",
+      "metadata": { "scope": "category", "limit": 3000, "category": "手术耗材" }
+    },
+    {
+      "id": "appendicitis-me-abx-metro",
+      "type": "mutual_exclusion",
+      "targetIds": ["med-017", "med-001"],
+      "reason": "甲硝唑已覆盖厌氧菌，头孢曲松与其联用抗菌谱重叠，建议单一用药",
+      "severity": "info",
+      "metadata": { "itemAId": "med-017", "itemBId": "med-001" }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "cesarean",
+  "name": "剖宫产术临床路径",
+  "diseaseName": "剖宫产分娩",
+  "description": "适用于计划性剖宫产术的标准化围手术期路径，涵盖术前准备、手术、术后抗感染及产后康复。参照国家卫健委妇产科临床路径及 DIP 分值付费标准。",
+  "requiredItemIds": ["surg-002", "lab-001", "lab-014", "exam-003"],
+  "optionalItemIds": [
+    "exam-010", "exam-011",
+    "lab-015",
+    "med-013", "med-016", "med-017",
+    "nur-002",
+    "treat-005",
+    "cons-008"
+  ],
+  "forbiddenCombos": [],
+  "priceLimit": 12000,
+  "categoryPriceLimits": {
+    "手术耗材": 2000
+  },
+  "department": "妇产科",
+  "rules": [
+    {
+      "id": "cesarean-mandatory-basics",
+      "type": "mandatory",
+      "targetIds": ["surg-002", "lab-001", "lab-014", "exam-003"],
+      "reason": "剖宫产术必含项目：剖宫产术、血常规、血型鉴定和心电图",
+      "severity": "error",
+      "metadata": {}
+    },
+    {
+      "id": "cesarean-mandatory-infection-screen",
+      "type": "mandatory",
+      "targetIds": ["lab-015"],
+      "reason": "剖宫产术前建议完成感染性疾病筛查",
+      "severity": "info",
+      "metadata": { "isOptional": true }
+    },
+    {
+      "id": "cesarean-mandatory-antbiotics",
+      "type": "mandatory",
+      "targetIds": ["med-013", "med-017"],
+      "reason": "剖宫产术后需预防性使用抗生素",
+      "severity": "error",
+      "metadata": { "isOptional": true }
+    },
+    {
+      "id": "cesarean-mandatory-oxytocin",
+      "type": "mandatory",
+      "targetIds": ["med-016"],
+      "reason": "剖宫产术后常规使用缩宫素促进子宫收缩",
+      "severity": "warning",
+      "metadata": {}
+    },
+    {
+      "id": "cesarean-mandatory-recovery",
+      "type": "mandatory",
+      "targetIds": ["treat-005"],
+      "reason": "剖宫产术后建议安排产后康复指导",
+      "severity": "info",
+      "metadata": { "isOptional": true }
+    },
+    {
+      "id": "cesarean-me-abx-duplication",
+      "type": "mutual_exclusion",
+      "targetIds": ["med-013", "med-017"],
+      "reason": "头孢呋辛与甲硝唑在预防剖宫产感染时抗菌谱重叠，应评估单药方案的可行性",
+      "severity": "info",
+      "metadata": { "itemAId": "med-013", "itemBId": "med-017" }
+    },
+    {
+      "id": "cesarean-price-total",
+      "type": "price_limit",
+      "targetIds": [],
+      "reason": "剖宫产术 DIP 分值对应支付限额",
+      "severity": "error",
+      "metadata": { "scope": "total", "limit": 12000 }
+    },
+    {
+      "id": "cesarean-price-consumables",
+      "type": "price_limit",
+      "targetIds": [],
+      "reason": "手术耗材费用限额（参照集采价）",
+      "severity": "warning",
+      "metadata": { "scope": "category", "limit": 2000, "category": "手术耗材" }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "pneumonia",
+  "name": "社区获得性肺炎临床路径",
+  "diseaseName": "社区获得性肺炎",
+  "description": "适用于社区获得性肺炎（非重症）标准化诊疗路径，涵盖影像检查、实验室检验和抗生素治疗。参照国家卫健委临床路径及医保支付标准。",
+  "requiredItemIds": ["exam-001", "lab-001", "lab-006"],
+  "optionalItemIds": [
+    "lab-002", "lab-005", "lab-007", "lab-008", "lab-009",
+    "exam-003", "exam-008",
+    "med-001", "med-002", "med-007", "med-008", "med-009", "med-010",
+    "treat-003"
+  ],
+  "forbiddenCombos": [
+    ["med-001", "med-002"],
+    ["med-007", "med-009"],
+    ["med-008", "med-009"]
+  ],
+  "priceLimit": 5000,
+  "categoryPriceLimits": {},
+  "department": "呼吸内科",
+  "rules": [
+    {
+      "id": "pneumonia-mandatory-tests",
+      "type": "mandatory",
+      "targetIds": ["exam-001", "lab-001", "lab-006"],
+      "reason": "社区获得性肺炎初诊必查项目：胸部CT、血常规和CRP",
+      "severity": "error",
+      "metadata": {}
+    },
+    {
+      "id": "pneumonia-mandatory-abx",
+      "type": "mandatory",
+      "targetIds": ["med-001", "med-007", "med-008"],
+      "reason": "社区获得性肺炎需至少选择一种抗感染药物",
+      "severity": "error",
+      "metadata": { "isOptional": true }
+    },
+    {
+      "id": "pneumonia-me-abx-same-class",
+      "type": "mutual_exclusion",
+      "targetIds": ["med-001", "med-002"],
+      "reason": "两种β-内酰胺类抗生素联用属重复用药",
+      "severity": "warning",
+      "metadata": { "itemAId": "med-001", "itemBId": "med-002" }
+    },
+    {
+      "id": "pneumonia-me-fluoro",
+      "type": "mutual_exclusion",
+      "targetIds": ["med-007", "med-009"],
+      "reason": "喹诺酮类重复用药增加神经系统及肌腱不良反应风险",
+      "severity": "error",
+      "metadata": { "itemAId": "med-007", "itemBId": "med-009" }
+    },
+    {
+      "id": "pneumonia-me-qt",
+      "type": "mutual_exclusion",
+      "targetIds": ["med-008", "med-009"],
+      "reason": "大环内酯类与喹诺酮类联用增加QT间期延长风险",
+      "severity": "warning",
+      "metadata": { "itemAId": "med-008", "itemBId": "med-009" }
+    },
+    {
+      "id": "pneumonia-price-total",
+      "type": "price_limit",
+      "targetIds": [],
+      "reason": "社区获得性肺炎（非重症）医保支付限额",
+      "severity": "warning",
+      "metadata": { "scope": "total", "limit": 5000 }
+    }
+  ]
+}

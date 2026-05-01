@@ -1,0 +1,822 @@
+[
+  {
+    "id": "surg-001",
+    "name": "腹腔镜胆囊切除术",
+    "category": "普通外科",
+    "type": "surgery",
+    "price": 12000,
+    "department": "普外科",
+    "tags": ["手术", "腹腔镜", "胆囊"],
+    "description": "腹腔镜下胆囊切除手术"
+  },
+  {
+    "id": "surg-002",
+    "name": "剖宫产术",
+    "category": "妇产科",
+    "type": "surgery",
+    "price": 8000,
+    "department": "妇产科",
+    "tags": ["手术", "产科", "剖宫产"],
+    "description": "子宫下段剖宫产术"
+  },
+  {
+    "id": "surg-003",
+    "name": "人工全髋关节置换术",
+    "category": "骨科",
+    "type": "surgery",
+    "price": 35000,
+    "department": "骨科",
+    "tags": ["手术", "关节", "置换", "耗材"],
+    "description": "人工全髋关节置换手术"
+  },
+  {
+    "id": "surg-004",
+    "name": "经皮冠状动脉介入治疗",
+    "category": "心血管内科",
+    "type": "surgery",
+    "price": 45000,
+    "department": "心内科",
+    "tags": ["手术", "介入", "冠脉", "支架"],
+    "description": "经皮冠状动脉介入治疗（PCI）"
+  },
+  {
+    "id": "exam-001",
+    "name": "胸部CT平扫",
+    "category": "影像检查",
+    "type": "examination",
+    "price": 380,
+    "department": "放射科",
+    "tags": ["检查", "CT", "胸部"],
+    "description": "胸部计算机断层扫描（平扫）"
+  },
+  {
+    "id": "exam-002",
+    "name": "腹部超声检查",
+    "category": "超声检查",
+    "type": "examination",
+    "price": 200,
+    "department": "超声科",
+    "tags": ["检查", "超声", "腹部"],
+    "description": "腹部脏器超声检查"
+  },
+  {
+    "id": "exam-003",
+    "name": "心电图",
+    "category": "心电检查",
+    "type": "examination",
+    "price": 30,
+    "department": "心内科",
+    "tags": ["检查", "心电图", "心脏"],
+    "description": "常规十二导联心电图"
+  },
+  {
+    "id": "exam-004",
+    "name": "超声心动图",
+    "category": "超声检查",
+    "type": "examination",
+    "price": 250,
+    "department": "超声科",
+    "tags": ["检查", "超声", "心脏"],
+    "description": "心脏彩色多普勒超声检查"
+  },
+  {
+    "id": "lab-001",
+    "name": "血常规",
+    "category": "血液检验",
+    "type": "lab_test",
+    "price": 25,
+    "department": "检验科",
+    "tags": ["检验", "血液", "常规"],
+    "description": "全血细胞计数（五分类）"
+  },
+  {
+    "id": "lab-002",
+    "name": "肝功能检查",
+    "category": "生化检验",
+    "type": "lab_test",
+    "price": 80,
+    "department": "检验科",
+    "tags": ["检验", "生化", "肝功"],
+    "description": "血清肝功能检测（ALT、AST、TBil 等）"
+  },
+  {
+    "id": "lab-003",
+    "name": "空腹血糖",
+    "category": "生化检验",
+    "type": "lab_test",
+    "price": 10,
+    "department": "检验科",
+    "tags": ["检验", "生化", "血糖", "糖尿病"],
+    "description": "空腹静脉血糖检测"
+  },
+  {
+    "id": "lab-004",
+    "name": "糖化血红蛋白",
+    "category": "生化检验",
+    "type": "lab_test",
+    "price": 60,
+    "department": "检验科",
+    "tags": ["检验", "生化", "糖化", "糖尿病"],
+    "description": "HbA1c 检测"
+  },
+  {
+    "id": "lab-005",
+    "name": "凝血功能检查",
+    "category": "血液检验",
+    "type": "lab_test",
+    "price": 90,
+    "department": "检验科",
+    "tags": ["检验", "凝血", "术前"],
+    "description": "凝血四项检测（PT、APTT、TT、FIB）"
+  },
+  {
+    "id": "med-001",
+    "name": "头孢曲松钠注射液",
+    "category": "抗生素",
+    "type": "medication",
+    "price": 35,
+    "department": "药房",
+    "tags": ["药品", "抗生素", "头孢"],
+    "description": "注射用头孢曲松钠（第三代头孢菌素）"
+  },
+  {
+    "id": "med-002",
+    "name": "阿莫西林胶囊",
+    "category": "抗生素",
+    "type": "medication",
+    "price": 12,
+    "department": "药房",
+    "tags": ["药品", "抗生素", "青霉素"],
+    "description": "阿莫西林口服胶囊"
+  },
+  {
+    "id": "med-003",
+    "name": "二甲双胍片",
+    "category": "降糖药",
+    "type": "medication",
+    "price": 8,
+    "department": "药房",
+    "tags": ["药品", "降糖", "糖尿病"],
+    "description": "盐酸二甲双胍片"
+  },
+  {
+    "id": "med-004",
+    "name": "阿司匹林肠溶片",
+    "category": "抗血小板药",
+    "type": "medication",
+    "price": 15,
+    "department": "药房",
+    "tags": ["药品", "抗血小板", "心血管"],
+    "description": "阿司匹林肠溶片（100mg）"
+  },
+  {
+    "id": "med-005",
+    "name": "低分子肝素注射液",
+    "category": "抗凝药",
+    "type": "medication",
+    "price": 45,
+    "department": "药房",
+    "tags": ["药品", "抗凝", "术前"],
+    "description": "低分子肝素钠注射液"
+  },
+  {
+    "id": "cons-001",
+    "name": "一次性腹腔镜穿刺器",
+    "category": "手术耗材",
+    "type": "consumable",
+    "price": 1800,
+    "department": "手术室",
+    "tags": ["耗材", "腹腔镜", "一次性"],
+    "description": "一次性腹腔镜用穿刺器（10mm）"
+  },
+  {
+    "id": "cons-002",
+    "name": "冠状动脉支架（国产）",
+    "category": "介入耗材",
+    "type": "consumable",
+    "price": 8000,
+    "department": "心内科",
+    "tags": ["耗材", "支架", "冠脉"],
+    "description": "国产药物洗脱冠状动脉支架"
+  },
+  {
+    "id": "cons-003",
+    "name": "人工髋关节假体",
+    "category": "植入耗材",
+    "type": "consumable",
+    "price": 15000,
+    "department": "骨科",
+    "tags": ["耗材", "关节", "假体"],
+    "description": "人工髋关节假体（生物型）"
+  },
+  {
+    "id": "treat-001",
+    "name": "物理治疗（理疗）",
+    "category": "康复治疗",
+    "type": "treatment",
+    "price": 50,
+    "department": "康复科",
+    "tags": ["诊疗", "康复", "理疗"],
+    "description": "物理治疗（每次）"
+  },
+  {
+    "id": "treat-002",
+    "name": "中医针灸",
+    "category": "中医治疗",
+    "type": "treatment",
+    "price": 60,
+    "department": "中医科",
+    "tags": ["诊疗", "中医", "针灸"],
+    "description": "中医针灸治疗（每次）"
+  },
+  {
+    "id": "treat-003",
+    "name": "伤口换药",
+    "category": "外科处置",
+    "type": "treatment",
+    "price": 20,
+    "department": "普外科",
+    "tags": ["诊疗", "换药", "伤口"],
+    "description": "伤口换药（小）"
+  },
+  {
+    "id": "nur-001",
+    "name": "特级护理",
+    "category": "护理",
+    "type": "nursing",
+    "price": 150,
+    "department": "护理部",
+    "tags": ["护理", "特级", "重症"],
+    "description": "特级护理（每日）"
+  },
+  {
+    "id": "nur-002",
+    "name": "一级护理",
+    "category": "护理",
+    "type": "nursing",
+    "price": 60,
+    "department": "护理部",
+    "tags": ["护理", "一级"],
+    "description": "一级护理（每日）"
+  },
+  {
+    "id": "consult-001",
+    "name": "多学科会诊",
+    "category": "会诊",
+    "type": "consultation",
+    "price": 300,
+    "department": "医务科",
+    "tags": ["会诊", "MDT", "多学科"],
+    "description": "多学科综合会诊"
+  },
+  {
+    "id": "med-006",
+    "name": "胰岛素注射液",
+    "category": "降糖药",
+    "type": "medication",
+    "price": 55,
+    "department": "药房",
+    "tags": ["药品", "降糖", "糖尿病", "胰岛素"],
+    "description": "重组人胰岛素注射液"
+  },
+  {
+    "id": "exam-005",
+    "name": "磁共振成像（MRI）",
+    "category": "影像检查",
+    "type": "examination",
+    "price": 850,
+    "department": "放射科",
+    "tags": ["检查", "MRI", "磁共振"],
+    "description": "磁共振平扫（单部位）"
+  },
+  {
+    "id": "surg-005",
+    "name": "腹腔镜阑尾切除术",
+    "category": "普通外科",
+    "type": "surgery",
+    "price": 10000,
+    "department": "普外科",
+    "tags": ["手术", "腹腔镜", "阑尾"],
+    "description": "腹腔镜下阑尾切除手术"
+  },
+  {
+    "id": "lab-006",
+    "name": "C反应蛋白（CRP）",
+    "category": "生化检验",
+    "type": "lab_test",
+    "price": 30,
+    "department": "检验科",
+    "tags": ["检验", "炎症", "感染"],
+    "description": "C反应蛋白定量检测，用于感染和炎症评估"
+  },
+  {
+    "id": "lab-007",
+    "name": "降钙素原（PCT）",
+    "category": "生化检验",
+    "type": "lab_test",
+    "price": 150,
+    "department": "检验科",
+    "tags": ["检验", "感染", "细菌"],
+    "description": "降钙素原检测，辅助鉴别细菌与病毒感染"
+  },
+  {
+    "id": "lab-008",
+    "name": "痰培养+药敏",
+    "category": "微生物检验",
+    "type": "lab_test",
+    "price": 120,
+    "department": "检验科",
+    "tags": ["检验", "微生物", "痰", "药敏"],
+    "description": "痰液细菌培养及药物敏感性试验"
+  },
+  {
+    "id": "lab-009",
+    "name": "肺炎支原体抗体",
+    "category": "免疫检验",
+    "type": "lab_test",
+    "price": 80,
+    "department": "检验科",
+    "tags": ["检验", "支原体", "肺炎"],
+    "description": "肺炎支原体IgM/IgG抗体检测"
+  },
+  {
+    "id": "lab-010",
+    "name": "肾功能检查",
+    "category": "生化检验",
+    "type": "lab_test",
+    "price": 70,
+    "department": "检验科",
+    "tags": ["检验", "生化", "肾功", "肌酐"],
+    "description": "血清肾功能检测（Cr、BUN、UA 等）"
+  },
+  {
+    "id": "lab-011",
+    "name": "尿常规",
+    "category": "尿液检验",
+    "type": "lab_test",
+    "price": 15,
+    "department": "检验科",
+    "tags": ["检验", "尿液", "常规"],
+    "description": "尿液常规分析（尿糖、尿蛋白、镜检等）"
+  },
+  {
+    "id": "lab-012",
+    "name": "血脂检查",
+    "category": "生化检验",
+    "type": "lab_test",
+    "price": 60,
+    "department": "检验科",
+    "tags": ["检验", "生化", "血脂"],
+    "description": "血清血脂检测（TC、TG、HDL-C、LDL-C）"
+  },
+  {
+    "id": "lab-013",
+    "name": "口服葡萄糖耐量试验（OGTT）",
+    "category": "生化检验",
+    "type": "lab_test",
+    "price": 40,
+    "department": "检验科",
+    "tags": ["检验", "生化", "血糖", "糖尿病"],
+    "description": "口服75g葡萄糖后2小时血糖检测"
+  },
+  {
+    "id": "med-007",
+    "name": "左氧氟沙星注射液",
+    "category": "喹诺酮类",
+    "type": "medication",
+    "price": 25,
+    "department": "药房",
+    "tags": ["药品", "抗生素", "喹诺酮"],
+    "description": "左氧氟沙星注射液（0.5g/100ml）"
+  },
+  {
+    "id": "med-008",
+    "name": "阿奇霉素注射液",
+    "category": "大环内酯类",
+    "type": "medication",
+    "price": 20,
+    "department": "药房",
+    "tags": ["药品", "抗生素", "大环内酯"],
+    "description": "阿奇霉素注射液（0.25g/支）"
+  },
+  {
+    "id": "med-009",
+    "name": "莫西沙星片",
+    "category": "喹诺酮类",
+    "type": "medication",
+    "price": 45,
+    "department": "药房",
+    "tags": ["药品", "抗生素", "喹诺酮"],
+    "description": "莫西沙星片（400mg/片）"
+  },
+  {
+    "id": "med-010",
+    "name": "盐酸氨溴索注射液",
+    "category": "化痰药",
+    "type": "medication",
+    "price": 8,
+    "department": "药房",
+    "tags": ["药品", "化痰", "呼吸道"],
+    "description": "盐酸氨溴索注射液（15mg/2ml）"
+  },
+  {
+    "id": "med-011",
+    "name": "阿卡波糖片",
+    "category": "降糖药",
+    "type": "medication",
+    "price": 35,
+    "department": "药房",
+    "tags": ["药品", "降糖", "糖尿病", "α-糖苷酶抑制剂"],
+    "description": "阿卡波糖片（50mg/片），α-糖苷酶抑制剂"
+  },
+  {
+    "id": "med-012",
+    "name": "达格列净片",
+    "category": "降糖药",
+    "type": "medication",
+    "price": 120,
+    "department": "药房",
+    "tags": ["药品", "降糖", "糖尿病", "SGLT2抑制剂"],
+    "description": "达格列净片（10mg/片），SGLT2抑制剂"
+  },
+  {
+    "id": "med-013",
+    "name": "注射用头孢呋辛钠",
+    "category": "抗生素",
+    "type": "medication",
+    "price": 30,
+    "department": "药房",
+    "tags": ["药品", "抗生素", "头孢", "二代"],
+    "description": "注射用头孢呋辛钠（1.5g/支），第二代头孢菌素"
+  },
+  {
+    "id": "med-014",
+    "name": "氨甲环酸注射液",
+    "category": "止血药",
+    "type": "medication",
+    "price": 25,
+    "department": "药房",
+    "tags": ["药品", "止血", "抗纤溶"],
+    "description": "氨甲环酸注射液（1g/10ml）"
+  },
+  {
+    "id": "exam-006",
+    "name": "眼底检查",
+    "category": "眼科检查",
+    "type": "examination",
+    "price": 80,
+    "department": "眼科",
+    "tags": ["检查", "眼底", "眼科", "糖尿病"],
+    "description": "眼底镜检查，用于糖尿病视网膜病变筛查"
+  },
+  {
+    "id": "exam-007",
+    "name": "下肢血管彩色超声",
+    "category": "超声检查",
+    "type": "examination",
+    "price": 300,
+    "department": "超声科",
+    "tags": ["检查", "超声", "下肢", "血管"],
+    "description": "下肢动脉和静脉彩色多普勒超声检查"
+  },
+  {
+    "id": "exam-008",
+    "name": "胸部X线正位片",
+    "category": "影像检查",
+    "type": "examination",
+    "price": 80,
+    "department": "放射科",
+    "tags": ["检查", "X线", "胸部"],
+    "description": "胸部X线正位片（胸片）"
+  },
+  {
+    "id": "exam-009",
+    "name": "足部神经筛查",
+    "category": "神经科检查",
+    "type": "examination",
+    "price": 120,
+    "department": "神经内科",
+    "tags": ["检查", "神经", "足部", "糖尿病"],
+    "description": "足部神经感觉筛查（10g单丝、音叉等）"
+  },
+  {
+    "id": "cons-004",
+    "name": "骨水泥（医用级）",
+    "category": "植入耗材",
+    "type": "consumable",
+    "price": 3500,
+    "department": "手术室",
+    "tags": ["耗材", "植入", "骨科", "骨水泥"],
+    "description": "医用聚甲基丙烯酸甲酯骨水泥（40g/包）"
+  },
+  {
+    "id": "cons-005",
+    "name": "一次性手术包",
+    "category": "手术耗材",
+    "type": "consumable",
+    "price": 1200,
+    "department": "手术室",
+    "tags": ["耗材", "手术", "一次性"],
+    "description": "全髋/膝关节置换术一次性手术包"
+  },
+  {
+    "id": "cons-006",
+    "name": "陶瓷人工髋关节假体",
+    "category": "植入耗材",
+    "type": "consumable",
+    "price": 25000,
+    "department": "骨科",
+    "tags": ["耗材", "植入", "关节", "陶瓷"],
+    "description": "陶瓷人工髋关节假体（陶瓷头+陶瓷臼）"
+  },
+  {
+    "id": "treat-004",
+    "name": "术后康复训练指导",
+    "category": "康复治疗",
+    "type": "treatment",
+    "price": 100,
+    "department": "康复科",
+    "tags": ["诊疗", "康复", "术后", "训练"],
+    "description": "术后康复训练指导（每次）"
+  },
+  {
+    "id": "med-015",
+    "name": "氟比洛芬酯注射液",
+    "category": "镇痛药",
+    "type": "medication",
+    "price": 45,
+    "department": "麻醉科",
+    "tags": ["药品", "镇痛", "术后", "NSAIDs"],
+    "description": "氟比洛芬酯注射液（50mg/5ml），术后镇痛"
+  },
+  {
+    "id": "med-016",
+    "name": "缩宫素注射液",
+    "category": "子宫收缩药",
+    "type": "medication",
+    "price": 18,
+    "department": "妇产科",
+    "tags": ["药品", "缩宫素", "产科"],
+    "description": "缩宫素注射液（10U/ml），用于促进子宫收缩"
+  },
+  {
+    "id": "med-017",
+    "name": "甲硝唑注射液",
+    "category": "抗生素",
+    "type": "medication",
+    "price": 8,
+    "department": "药房",
+    "tags": ["药品", "抗生素", "抗厌氧菌"],
+    "description": "甲硝唑注射液（0.5g/100ml），抗厌氧菌感染"
+  },
+  {
+    "id": "med-018",
+    "name": "盐酸甲氧氯普胺注射液",
+    "category": "止吐药",
+    "type": "medication",
+    "price": 6,
+    "department": "药房",
+    "tags": ["药品", "止吐", "术后"],
+    "description": "盐酸甲氧氯普胺注射液（10mg/支），术后止吐"
+  },
+  {
+    "id": "med-019",
+    "name": "拉贝洛尔片",
+    "category": "降压药",
+    "type": "medication",
+    "price": 25,
+    "department": "药房",
+    "tags": ["药品", "降压", "产科"],
+    "description": "拉贝洛尔片（50mg/片），妊娠期高血压用药"
+  },
+  {
+    "id": "exam-010",
+    "name": "产科超声检查",
+    "category": "超声检查",
+    "type": "examination",
+    "price": 150,
+    "department": "超声科",
+    "tags": ["检查", "超声", "产科"],
+    "description": "产科超声常规检查（含胎儿评估）"
+  },
+  {
+    "id": "exam-011",
+    "name": "胎心监护",
+    "category": "产科检查",
+    "type": "examination",
+    "price": 40,
+    "department": "妇产科",
+    "tags": ["检查", "产科", "胎心"],
+    "description": "胎心电子监护（NST）"
+  },
+  {
+    "id": "exam-012",
+    "name": "腹部立位平片",
+    "category": "影像检查",
+    "type": "examination",
+    "price": 100,
+    "department": "放射科",
+    "tags": ["检查", "X线", "腹部"],
+    "description": "腹部立位X线平片，用于急腹症评估"
+  },
+  {
+    "id": "lab-014",
+    "name": "血型鉴定",
+    "category": "血液检验",
+    "type": "lab_test",
+    "price": 50,
+    "department": "检验科",
+    "tags": ["检验", "血液", "血型", "术前"],
+    "description": "ABO血型+RhD血型鉴定"
+  },
+  {
+    "id": "lab-015",
+    "name": "感染性疾病筛查",
+    "category": "免疫检验",
+    "type": "lab_test",
+    "price": 200,
+    "department": "检验科",
+    "tags": ["检验", "术前", "感染", "乙肝", "梅毒", "HIV"],
+    "description": "术前感染性疾病筛查（乙肝五项、丙肝抗体、梅毒抗体、HIV抗体）"
+  },
+  {
+    "id": "treat-005",
+    "name": "产后康复指导",
+    "category": "康复治疗",
+    "type": "treatment",
+    "price": 80,
+    "department": "妇产科",
+    "tags": ["诊疗", "产后", "康复"],
+    "description": "产后盆底康复指导与母乳喂养指导"
+  },
+  {
+    "id": "cons-008",
+    "name": "一次性负压引流球",
+    "category": "手术耗材",
+    "type": "consumable",
+    "price": 350,
+    "department": "手术室",
+    "tags": ["耗材", "引流", "一次性"],
+    "description": "一次性负压引流球/引流管，术后引流"
+  },
+  {
+    "id": "cons-009",
+    "name": "一次性切口牵开固定器",
+    "category": "手术耗材",
+    "type": "consumable",
+    "price": 600,
+    "department": "手术室",
+    "tags": ["耗材", "腹腔镜", "切口"],
+    "description": "一次性切口牵开固定器（用于腹腔镜手术）"
+  },
+  {
+    "id": "lab-016",
+    "name": "高敏心肌肌钙蛋白（hs-cTnI）",
+    "category": "生化检验",
+    "type": "lab_test",
+    "price": 120,
+    "department": "检验科",
+    "tags": ["检验", "心血管", "心肌", "心梗"],
+    "description": "高敏心肌肌钙蛋白I检测，用于急性冠脉综合征诊断和危险分层"
+  },
+  {
+    "id": "lab-017",
+    "name": "N末端B型利钠肽原（NT-proBNP）",
+    "category": "生化检验",
+    "type": "lab_test",
+    "price": 180,
+    "department": "检验科",
+    "tags": ["检验", "心血管", "心衰", "BNP"],
+    "description": "NT-proBNP检测，用于心力衰竭诊断和预后评估"
+  },
+  {
+    "id": "med-020",
+    "name": "硫酸氢氯吡格雷片",
+    "category": "抗血小板药",
+    "type": "medication",
+    "price": 45,
+    "department": "药房",
+    "tags": ["药品", "抗血小板", "心血管", "PCI", "氯吡格雷"],
+    "description": "硫酸氢氯吡格雷片（75mg/片），P2Y12受体抑制剂，PCI术后DAPT"
+  },
+  {
+    "id": "med-021",
+    "name": "替格瑞洛片",
+    "category": "抗血小板药",
+    "type": "medication",
+    "price": 85,
+    "department": "药房",
+    "tags": ["药品", "抗血小板", "心血管", "PCI", "替格瑞洛"],
+    "description": "替格瑞洛片（90mg/片），P2Y12受体抑制剂，用于ACS抗血小板治疗"
+  },
+  {
+    "id": "med-022",
+    "name": "阿托伐他汀钙片",
+    "category": "降脂药",
+    "type": "medication",
+    "price": 35,
+    "department": "药房",
+    "tags": ["药品", "降脂", "心血管", "他汀"],
+    "description": "阿托伐他汀钙片（20mg/片），HMG-CoA还原酶抑制剂，降胆固醇"
+  },
+  {
+    "id": "med-023",
+    "name": "瑞舒伐他汀钙片",
+    "category": "降脂药",
+    "type": "medication",
+    "price": 55,
+    "department": "药房",
+    "tags": ["药品", "降脂", "心血管", "他汀"],
+    "description": "瑞舒伐他汀钙片（10mg/片），强效降脂，用于冠心病一级/二级预防"
+  },
+  {
+    "id": "med-024",
+    "name": "硝酸甘油注射液",
+    "category": "血管扩张药",
+    "type": "medication",
+    "price": 15,
+    "department": "药房",
+    "tags": ["药品", "血管扩张", "心血管", "抗心绞痛"],
+    "description": "硝酸甘油注射液（5mg/1ml），用于心绞痛急性发作和围术期冠脉痉挛"
+  },
+  {
+    "id": "med-025",
+    "name": "肝素钠注射液",
+    "category": "抗凝药",
+    "type": "medication",
+    "price": 12,
+    "department": "药房",
+    "tags": ["药品", "抗凝", "心血管", "术前"],
+    "description": "肝素钠注射液（12500U/2ml），PCI术中抗凝"
+  },
+  {
+    "id": "med-026",
+    "name": "替罗非班注射液",
+    "category": "抗血小板药",
+    "type": "medication",
+    "price": 350,
+    "department": "药房",
+    "tags": ["药品", "抗血小板", "心血管", "GP IIb/IIIa", "急症"],
+    "description": "替罗非班氯化钠注射液，GP IIb/IIIa受体拮抗剂，用于ACS高血栓负荷"
+  },
+  {
+    "id": "cons-010",
+    "name": "药物涂层球囊",
+    "category": "介入耗材",
+    "type": "consumable",
+    "price": 15000,
+    "department": "心内科",
+    "tags": ["耗材", "球囊", "冠脉", "介入", "DCB"],
+    "description": "紫杉醇药物涂层冠状动脉球囊扩张导管"
+  },
+  {
+    "id": "cons-011",
+    "name": "冠状动脉支架（进口）",
+    "category": "介入耗材",
+    "type": "consumable",
+    "price": 12000,
+    "department": "心内科",
+    "tags": ["耗材", "支架", "冠脉", "进口", "介入"],
+    "description": "进口药物洗脱冠状动脉支架系统（依维莫司/佐他莫司）"
+  },
+  {
+    "id": "cons-012",
+    "name": "介入导丝",
+    "category": "介入耗材",
+    "type": "consumable",
+    "price": 2500,
+    "department": "心内科",
+    "tags": ["耗材", "导丝", "冠脉", "介入"],
+    "description": "冠状动脉介入导丝（亲水涂层，0.014英寸）"
+  },
+  {
+    "id": "cons-013",
+    "name": "指引导管",
+    "category": "介入耗材",
+    "type": "consumable",
+    "price": 1800,
+    "department": "心内科",
+    "tags": ["耗材", "导管", "冠脉", "介入"],
+    "description": "冠状动脉指引导管（6F/7F JL3.5/4.0 等）"
+  },
+  {
+    "id": "exam-013",
+    "name": "冠状动脉CTA",
+    "category": "影像检查",
+    "type": "examination",
+    "price": 1200,
+    "department": "放射科",
+    "tags": ["检查", "CT", "冠脉", "CTA", "血管"],
+    "description": "冠状动脉计算机断层血管成像，用于冠心病无创筛查和支架术后评估"
+  },
+  {
+    "id": "surg-006",
+    "name": "冠状动脉造影术",
+    "category": "心血管内科",
+    "type": "surgery",
+    "price": 8000,
+    "department": "心内科",
+    "tags": ["手术", "介入", "冠脉", "造影", "诊断"],
+    "description": "选择性冠状动脉造影术，用于冠心病诊断和病变评估"
+  }
+]
